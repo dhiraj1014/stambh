@@ -1,0 +1,41 @@
+name: Check fonts
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Load and draw each font with Windows
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Add-Type -AssemblyName PresentationCore, WindowsBase, System.Drawing
+          New-Item -ItemType Directory -Force out | Out-Null
+          foreach ($f in Get-ChildItem fonts\*.ttf) {
+            $g = New-Object System.Windows.Media.GlyphTypeface((New-Object System.Uri($f.FullName)))
+            foreach ($c in 32..126) {
+              if (-not $g.CharacterToGlyphMap.ContainsKey($c)) { throw "$($f.Name) is missing character $c" }
+            }
+            $pfc = New-Object System.Drawing.Text.PrivateFontCollection
+            $pfc.AddFontFile($f.FullName)
+            $fam = $pfc.Families[0]
+            $style = if ($fam.IsStyleAvailable('Regular')) { 'Regular' } else { 'Bold' }
+            $bmp = New-Object System.Drawing.Bitmap(1600, 700)
+            $gr = [System.Drawing.Graphics]::FromImage($bmp)
+            $gr.Clear([System.Drawing.Color]::White)
+            $gr.TextRenderingHint = 'ClearTypeGridFit'
+            $y = 10
+            foreach ($size in 12, 18, 28, 60, 120) {
+              $font = New-Object System.Drawing.Font($fam, $size, [System.Drawing.FontStyle]$style)
+              $gr.DrawString('Stambh ABCXYZ abcxyz 0123456789 &@%', $font, [System.Drawing.Brushes]::Black, 10, $y)
+              $y += $size * 2 + 10
+            }
+            $bmp.Save("$PWD\out\$($f.BaseName).png")
+            Write-Host "$($f.Name): $($fam.Name) $style OK"
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-rendering
+          path: out
