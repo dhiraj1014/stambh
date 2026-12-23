@@ -2,7 +2,7 @@
 
 Stambh (स्तंभ, "pillar") is a tall, condensed display typeface with one even stroke, round ends and a low waist. It is made for headlines, posters, cards and signs rather than body text.
 
-![Stambh specimen](docs/stambh-preview.png)
+![Stambh specimen](docs/stambh-specimen.png)
 
 ## Font
 
