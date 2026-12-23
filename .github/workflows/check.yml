@@ -13,7 +13,7 @@ jobs:
           $ErrorActionPreference = 'Stop'
           Add-Type -AssemblyName PresentationCore, WindowsBase, System.Drawing
           New-Item -ItemType Directory -Force out | Out-Null
-          foreach ($f in Get-ChildItem fonts\*.ttf) {
+          foreach ($f in Get-ChildItem fonts\ttf\*.ttf) {
             $g = New-Object System.Windows.Media.GlyphTypeface((New-Object System.Uri($f.FullName)))
             foreach ($c in 32..126) {
               if (-not $g.CharacterToGlyphMap.ContainsKey($c)) { throw "$($f.Name) is missing character $c" }

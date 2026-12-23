@@ -2,6 +2,8 @@
 <glyph name="q" format="2">
   <advance width="378"/>
   <unicode hex="0071"/>
+  <anchor x="189" y="-467" name="Anchor-0"/>
+  <anchor x="189" y="0" name="Anchor-1"/>
   <outline>
     <contour>
       <point x="50" y="181" type="qcurve"/>

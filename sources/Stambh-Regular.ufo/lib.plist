@@ -104,6 +104,9 @@
       <string>copyright</string>
       <string>registered</string>
       <string>trademark</string>
+      <string>ordfeminine</string>
+      <string>ordmasculine</string>
+      <string>paragraph</string>
       <string>section</string>
       <string>AE</string>
       <string>OE</string>
@@ -127,6 +130,7 @@
       <string>dotlessi</string>
       <string>i</string>
       <string>j</string>
+      <string>dotlessj</string>
       <string>k</string>
       <string>l</string>
       <string>m</string>
@@ -150,6 +154,32 @@
       <string>hbar</string>
       <string>lslash</string>
       <string>tbar</string>
+      <string>dieresis</string>
+      <string>macron</string>
+      <string>acute</string>
+      <string>cedilla</string>
+      <string>circumflex</string>
+      <string>caron</string>
+      <string>breve</string>
+      <string>dotaccent</string>
+      <string>ring</string>
+      <string>ogonek</string>
+      <string>tilde</string>
+      <string>hungarumlaut</string>
+      <string>gravecomb</string>
+      <string>acutecomb</string>
+      <string>circumflexcomb</string>
+      <string>tildecomb</string>
+      <string>macroncomb</string>
+      <string>brevecomb</string>
+      <string>dotcomb</string>
+      <string>dieresiscomb</string>
+      <string>ringcomb</string>
+      <string>dblacutecomb</string>
+      <string>caroncomb</string>
+      <string>commacomb</string>
+      <string>cedillacomb</string>
+      <string>ogonekcomb</string>
       <string>Agrave</string>
       <string>Aacute</string>
       <string>Acircumflex</string>
@@ -325,7 +355,7 @@
       <string>ygrave</string>
     </array>
     <key>public.openTypeHeadModified</key>
-    <string>2026/12/23 08:16:53</string>
+    <string>2026/12/23 08:46:56</string>
     <key>public.openTypePostUnderlinePosition</key>
     <integer>-120</integer>
   </dict>

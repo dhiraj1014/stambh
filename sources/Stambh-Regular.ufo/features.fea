@@ -4,10 +4,133 @@ table GDEF {
     GlyphClassDef [], [], [], [];
 } GDEF;
 
+    markClass [gravecomb acutecomb circumflexcomb tildecomb macroncomb brevecomb dotcomb dieresiscomb ringcomb dblacutecomb caroncomb] <anchor 0 0> @Anchor2__Anchor2;
 
-lookup PairPositioning1 {
+    markClass [commacomb cedillacomb ogonekcomb] <anchor 0 0> @Anchor3__Anchor3;
+
+@class1 = [acutecomb brevecomb caroncomb circumflexcomb dblacutecomb dieresiscomb dotcomb gravecomb macroncomb ringcomb tildecomb];
+
+lookup SingleSubstitution2 {
     lookupflag 0;
     ;
+    # Original source: 1 
+    sub i by dotlessi;
+    sub j by dotlessj;
+} SingleSubstitution2;
+
+lookup ChainedContextualGSUB1 {
+    lookupflag 0;
+    ;
+    sub [i j]' lookup SingleSubstitution2 @class1;
+} ChainedContextualGSUB1;
+
+lookup MarkToBase1 {
+    lookupflag 0;
+    ;
+            pos base [A B C D G H K N O P Q R S U]
+            <anchor 212 0> mark @Anchor2__Anchor2;
+        pos base [E F L]
+            <anchor 180 0> mark @Anchor2__Anchor2;
+        pos base I
+            <anchor 90 0> mark @Anchor2__Anchor2;
+        pos base J
+            <anchor 191 0> mark @Anchor2__Anchor2;
+        pos base M
+            <anchor 249 0> mark @Anchor2__Anchor2;
+        pos base T
+            <anchor 141 0> mark @Anchor2__Anchor2;
+        pos base V
+            <anchor 183 0> mark @Anchor2__Anchor2;
+        pos base W
+            <anchor 259 0> mark @Anchor2__Anchor2;
+        pos base X
+            <anchor 184 0> mark @Anchor2__Anchor2;
+        pos base Y
+            <anchor 195 0> mark @Anchor2__Anchor2;
+        pos base Z
+            <anchor 167 0> mark @Anchor2__Anchor2;
+        pos base [a c e g q p n o u y]
+            <anchor 189 -467> mark @Anchor2__Anchor2;
+        pos base [b d h k]
+            <anchor 189 0> mark @Anchor2__Anchor2;
+        pos base [f t]
+            <anchor 139 0> mark @Anchor2__Anchor2;
+        pos base dotlessi
+            <anchor 84 -467> mark @Anchor2__Anchor2;
+        pos base i
+            <anchor 84 0> mark @Anchor2__Anchor2;
+        pos base j
+            <anchor 95 0> mark @Anchor2__Anchor2;
+        pos base dotlessj
+            <anchor 157 -467> mark @Anchor2__Anchor2;
+        pos base l
+            <anchor 134 0> mark @Anchor2__Anchor2;
+        pos base [m w]
+            <anchor 255 -467> mark @Anchor2__Anchor2;
+        pos base r
+            <anchor 168 -467> mark @Anchor2__Anchor2;
+        pos base s
+            <anchor 183 -467> mark @Anchor2__Anchor2;
+        pos base v
+            <anchor 169 -467> mark @Anchor2__Anchor2;
+        pos base x
+            <anchor 164 -467> mark @Anchor2__Anchor2;
+        pos base z
+            <anchor 161 -467> mark @Anchor2__Anchor2;
+
+            pos base A
+            <anchor 334 0> mark @Anchor3__Anchor3;
+        pos base [B C D G H K N O P Q R S U]
+            <anchor 212 0> mark @Anchor3__Anchor3;
+        pos base [E F L]
+            <anchor 180 0> mark @Anchor3__Anchor3;
+        pos base I
+            <anchor 90 0> mark @Anchor3__Anchor3;
+        pos base J
+            <anchor 191 0> mark @Anchor3__Anchor3;
+        pos base M
+            <anchor 249 0> mark @Anchor3__Anchor3;
+        pos base T
+            <anchor 141 0> mark @Anchor3__Anchor3;
+        pos base [V s]
+            <anchor 183 0> mark @Anchor3__Anchor3;
+        pos base W
+            <anchor 259 0> mark @Anchor3__Anchor3;
+        pos base X
+            <anchor 184 0> mark @Anchor3__Anchor3;
+        pos base Y
+            <anchor 195 0> mark @Anchor3__Anchor3;
+        pos base Z
+            <anchor 167 0> mark @Anchor3__Anchor3;
+        pos base a
+            <anchor 294 0> mark @Anchor3__Anchor3;
+        pos base [b d c e g q p h k n o u y]
+            <anchor 189 0> mark @Anchor3__Anchor3;
+        pos base [f t]
+            <anchor 139 0> mark @Anchor3__Anchor3;
+        pos base [dotlessi i]
+            <anchor 84 0> mark @Anchor3__Anchor3;
+        pos base [j dotlessj]
+            <anchor 95 0> mark @Anchor3__Anchor3;
+        pos base l
+            <anchor 134 0> mark @Anchor3__Anchor3;
+        pos base [m w]
+            <anchor 255 0> mark @Anchor3__Anchor3;
+        pos base r
+            <anchor 168 0> mark @Anchor3__Anchor3;
+        pos base v
+            <anchor 169 0> mark @Anchor3__Anchor3;
+        pos base x
+            <anchor 164 0> mark @Anchor3__Anchor3;
+        pos base z
+            <anchor 161 0> mark @Anchor3__Anchor3;
+
+} MarkToBase1;
+
+lookup PairPositioning4 {
+    lookupflag 0;
+    ;
+    # Original source: 1 
     pos F period -56;
     pos F comma -56;
     pos F ellipsis -56;
@@ -188,18 +311,46 @@ lookup PairPositioning1 {
     pos Ygrave period -39;
     pos Ygrave comma -39;
     pos Ygrave ellipsis -39;
-} PairPositioning1;
+} PairPositioning4;
+
+feature ccmp {
+    script DFLT;
+    language dflt;
+            lookup ChainedContextualGSUB1;
+
+} ccmp;
+
+feature ccmp {
+    script latn;
+    language dflt;
+            lookup ChainedContextualGSUB1;
+
+} ccmp;
 
 feature kern {
     script DFLT;
     language dflt;
-            lookup PairPositioning1;
+            lookup PairPositioning4;
 
 } kern;
 
 feature kern {
     script latn;
     language dflt;
-            lookup PairPositioning1;
+            lookup PairPositioning4;
 
 } kern;
+
+feature mark {
+    script DFLT;
+    language dflt;
+            lookup MarkToBase1;
+
+} mark;
+
+feature mark {
+    script latn;
+    language dflt;
+            lookup MarkToBase1;
+
+} mark;

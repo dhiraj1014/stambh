@@ -2,13 +2,18 @@
 
 Stambh (स्तंभ, "pillar") is a tall, condensed display typeface with one even stroke, round ends and a low waist. It is made for headlines, posters, cards and signs rather than body text.
 
-![Stambh specimen](docs/stambh-specimen.png)
+![Stambh specimen](documentation/stambh-specimen.png)
 
-## Font
+## Fonts
 
-This project contains **Stambh Regular**, with capitals and lowercase. The `fonts` folder has a TTF for desktop use and a WOFF2 for the web. Open `docs/specimen.html` to type in it.
+| Family | Styles | Letters |
+|---|---|---|
+| **Stambh** | Regular, Bold | Capitals and lowercase |
+| **Stambh Caps** | Regular, Bold | All capitals |
 
-Stambh Bold and Stambh Caps are separate commercial fonts. They are not part of this project or covered by its licence.
+![All four styles](documentation/stambh-styles.png)
+
+Use the TTF files in `fonts/ttf` on a computer and the WOFF2 files in `fonts/webfonts` on a website. Open `documentation/specimen.html` to type in the fonts.
 
 Stambh covers Western and Central European languages, Turkish and the Baltic languages, plus $ € £ ¥ and ₹. It has no Devanagari letters.
 
@@ -20,12 +25,17 @@ Stambh covers Western and Central European languages, Turkish and the Baltic lan
 
 ## Source
 
-The editable source is `sources/Stambh-Regular.ufo`, which opens in most font editors. To build the TTF:
+`sources/build_font.py` draws all four fonts. To build them, run this from the project folder:
 
 ```sh
-pip install fontmake
-fontmake -u sources/Stambh-Regular.ufo -o ttf --keep-overlaps
+pip install -r requirements.txt
+python sources/build_font.py
+python sources/build_font.py --bold
+python sources/build_font.py --caps
+python sources/build_font.py --caps --bold
 ```
+
+The `.ufo` files in `sources` are copies of the finished fonts for use in a font editor.
 
 ## Credits
 
@@ -33,6 +43,6 @@ The design started from hand lettering by abhaycalligraphy. Eight capitals (A, C
 
 ## Licence
 
-Copyright 2026 Dhiraj Kumar.
+Copyright 2026 The Stambh Project Authors, listed in [AUTHORS.txt](AUTHORS.txt).
 
-Stambh is licensed under the [SIL Open Font License, Version 1.1](OFL.txt). You may use, change and share it, including in commercial work. The font files may not be sold on their own, and changed versions need a different name, because "Stambh" is a Reserved Font Name.
+All Stambh fonts are licensed under the [SIL Open Font License, Version 1.1](OFL.txt). You may use, change and share them, including in commercial work. The font files may not be sold on their own.

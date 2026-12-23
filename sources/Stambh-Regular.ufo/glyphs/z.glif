@@ -2,6 +2,8 @@
 <glyph name="z" format="2">
   <advance width="322"/>
   <unicode hex="007A"/>
+  <anchor x="161" y="-467" name="Anchor-0"/>
+  <anchor x="161" y="0" name="Anchor-1"/>
   <outline>
     <contour>
       <point x="62" y="866" type="line"/>

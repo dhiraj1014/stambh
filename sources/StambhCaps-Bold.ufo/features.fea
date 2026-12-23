@@ -1,0 +1,187 @@
+languagesystem DFLT dflt;
+languagesystem latn dflt;
+table GDEF {
+    GlyphClassDef [], [], [], [];
+} GDEF;
+
+    markClass [gravecomb acutecomb circumflexcomb tildecomb macroncomb brevecomb dotcomb dieresiscomb ringcomb dblacutecomb caroncomb] <anchor 0 0> @Anchor2__Anchor2;
+
+    markClass [commacomb cedillacomb ogonekcomb] <anchor 0 0> @Anchor3__Anchor3;
+
+
+lookup MarkToBase1 {
+    lookupflag 0;
+    ;
+            pos base [A B C D G H K N O P Q R S U]
+            <anchor 212 0> mark @Anchor2__Anchor2;
+        pos base [E F L]
+            <anchor 187 0> mark @Anchor2__Anchor2;
+        pos base I
+            <anchor 115 0> mark @Anchor2__Anchor2;
+        pos base [J Y]
+            <anchor 195 0> mark @Anchor2__Anchor2;
+        pos base M
+            <anchor 258 0> mark @Anchor2__Anchor2;
+        pos base T
+            <anchor 148 0> mark @Anchor2__Anchor2;
+        pos base V
+            <anchor 182 0> mark @Anchor2__Anchor2;
+        pos base W
+            <anchor 292 0> mark @Anchor2__Anchor2;
+        pos base X
+            <anchor 184 0> mark @Anchor2__Anchor2;
+        pos base Z
+            <anchor 170 0> mark @Anchor2__Anchor2;
+
+            pos base A
+            <anchor 308 0> mark @Anchor3__Anchor3;
+        pos base [B C D G H K N O P Q R S U]
+            <anchor 212 0> mark @Anchor3__Anchor3;
+        pos base [E F L]
+            <anchor 187 0> mark @Anchor3__Anchor3;
+        pos base I
+            <anchor 115 0> mark @Anchor3__Anchor3;
+        pos base [J Y]
+            <anchor 195 0> mark @Anchor3__Anchor3;
+        pos base M
+            <anchor 258 0> mark @Anchor3__Anchor3;
+        pos base T
+            <anchor 148 0> mark @Anchor3__Anchor3;
+        pos base V
+            <anchor 182 0> mark @Anchor3__Anchor3;
+        pos base W
+            <anchor 292 0> mark @Anchor3__Anchor3;
+        pos base X
+            <anchor 184 0> mark @Anchor3__Anchor3;
+        pos base Z
+            <anchor 170 0> mark @Anchor3__Anchor3;
+
+} MarkToBase1;
+
+lookup PairPositioning4 {
+    lookupflag 0;
+    ;
+    # Original source: 1 
+    pos F period -56;
+    pos F comma -56;
+    pos F ellipsis -56;
+    pos L T -98;
+    pos L V -53;
+    pos L Y -53;
+    pos L Yacute -53;
+    pos L Ydieresis -53;
+    pos L Tcedilla -98;
+    pos L Tcaron -98;
+    pos L Ycircumflex -53;
+    pos L Tcomma -98;
+    pos L Ygrave -53;
+    pos P period -39;
+    pos P comma -39;
+    pos P ellipsis -39;
+    pos T J -14;
+    pos T period -56;
+    pos T comma -56;
+    pos T ellipsis -56;
+    pos T Jcircumflex -14;
+    pos V period -56;
+    pos V comma -56;
+    pos V ellipsis -56;
+    pos Y period -39;
+    pos Y comma -39;
+    pos Y ellipsis -39;
+    pos period T -50;
+    pos period V -50;
+    pos period Tcedilla -50;
+    pos period Tcaron -50;
+    pos period Tcomma -50;
+    pos comma T -50;
+    pos comma V -50;
+    pos comma Tcedilla -50;
+    pos comma Tcaron -50;
+    pos comma Tcomma -50;
+    pos Yacute period -39;
+    pos Yacute comma -39;
+    pos Yacute ellipsis -39;
+    pos Ydieresis period -39;
+    pos Ydieresis comma -39;
+    pos Ydieresis ellipsis -39;
+    pos Lacute T -98;
+    pos Lacute V -53;
+    pos Lacute Y -53;
+    pos Lacute Yacute -53;
+    pos Lacute Ydieresis -53;
+    pos Lacute Tcedilla -98;
+    pos Lacute Tcaron -98;
+    pos Lacute Ycircumflex -53;
+    pos Lacute Tcomma -98;
+    pos Lacute Ygrave -53;
+    pos Lcomma T -98;
+    pos Lcomma V -53;
+    pos Lcomma Y -53;
+    pos Lcomma Yacute -53;
+    pos Lcomma Ydieresis -53;
+    pos Lcomma Tcedilla -98;
+    pos Lcomma Tcaron -98;
+    pos Lcomma Ycircumflex -53;
+    pos Lcomma Tcomma -98;
+    pos Lcomma Ygrave -53;
+    pos Lcaron T -98;
+    pos Lcaron V -53;
+    pos Lcaron Y -53;
+    pos Lcaron Yacute -53;
+    pos Lcaron Ydieresis -53;
+    pos Lcaron Tcedilla -98;
+    pos Lcaron Tcaron -98;
+    pos Lcaron Ycircumflex -53;
+    pos Lcaron Tcomma -98;
+    pos Lcaron Ygrave -53;
+    pos Tcedilla J -14;
+    pos Tcedilla period -56;
+    pos Tcedilla comma -56;
+    pos Tcedilla ellipsis -56;
+    pos Tcedilla Jcircumflex -14;
+    pos Tcaron J -14;
+    pos Tcaron period -56;
+    pos Tcaron comma -56;
+    pos Tcaron ellipsis -56;
+    pos Tcaron Jcircumflex -14;
+    pos Ycircumflex period -39;
+    pos Ycircumflex comma -39;
+    pos Ycircumflex ellipsis -39;
+    pos Tcomma J -14;
+    pos Tcomma period -56;
+    pos Tcomma comma -56;
+    pos Tcomma ellipsis -56;
+    pos Tcomma Jcircumflex -14;
+    pos Ygrave period -39;
+    pos Ygrave comma -39;
+    pos Ygrave ellipsis -39;
+} PairPositioning4;
+
+feature kern {
+    script DFLT;
+    language dflt;
+            lookup PairPositioning4;
+
+} kern;
+
+feature kern {
+    script latn;
+    language dflt;
+            lookup PairPositioning4;
+
+} kern;
+
+feature mark {
+    script DFLT;
+    language dflt;
+            lookup MarkToBase1;
+
+} mark;
+
+feature mark {
+    script latn;
+    language dflt;
+            lookup MarkToBase1;
+
+} mark;
